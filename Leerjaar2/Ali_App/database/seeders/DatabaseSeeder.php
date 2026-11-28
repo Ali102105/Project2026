@@ -36,5 +36,13 @@ class DatabaseSeeder extends Seeder
                 'rolenaam' => 'Magazijnmedewerker',
             ]
         );
+        User::updateOrCreate(
+            ['email' => 'manager@test.nl'],
+            [
+                'name' => 'Manager',
+                'password' => Hash::make('password'),
+                'rolenaam' => 'Manager',
+            ]
+        );
     }
 }

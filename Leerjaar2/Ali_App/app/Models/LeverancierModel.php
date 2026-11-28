@@ -128,4 +128,49 @@ class LeverancierModel extends Model
             );
         });
     }
+
+    public function getLeveranciersPagination(
+        int $limit,
+        int $offset
+    ): array {
+        return $this->callProcedure(
+            'SP_GetLeveranciersPagination',
+            [$limit, $offset]
+        );
+    }
+
+    public function getAantalLeveranciers(): int
+    {
+        return DB::table('Leverancier')->count();
+    }
+
+    public function getLeverancierDetails(int $id): ?object
+    {
+        $resultaat = $this->callProcedure(
+            'SP_GetLeverancierDetails',
+            [$id]
+        );
+
+        return $resultaat[0] ?? null;
+    }
+
+    public function wijzigLeverancier(
+        int $id,
+        array $gegevens
+    ): void {
+        $this->callProcedure(
+            'SP_UpdateLeverancier',
+            [
+                $id,
+                $gegevens['Naam'],
+                $gegevens['ContactPersoon'],
+                $gegevens['LeverancierNummer'],
+                $gegevens['Mobiel'],
+                $gegevens['Straat'],
+                $gegevens['Huisnummer'],
+                $gegevens['Postcode'],
+                $gegevens['Stad']
+            ]
+        );
+    }   
 }

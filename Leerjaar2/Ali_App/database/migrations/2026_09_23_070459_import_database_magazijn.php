@@ -10,11 +10,12 @@ return new class extends Migration
     /**
      * Run the migrations.
      */
-    public function up(): void
-    {
-        //
+public function up(): void
+{
+    if (!Schema::hasTable('Leverancier')) {
         DB::unprepared(file_get_contents(database_path('migrations/GetAllMagazijn.sql')));
     }
+}
 
     /**
      * Reverse the migrations.
