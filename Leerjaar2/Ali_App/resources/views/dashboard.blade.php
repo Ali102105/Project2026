@@ -19,9 +19,17 @@
                         Je bent ingelogd als {{ Auth::user()->name }}.
                     </p>
 
+                    @if (Auth::user()->rolenaam === 'Manager')
+                        <a href="{{ route('magazijn.index') }}"
+                            class="inline-block rounded-md bg-indigo-600 px-5 py-3 text-white hover:bg-indigo-700">
+                            Overzicht Magazijn Jamin
+                        </a>
+                    @endif
+
                     @if (
                             Auth::user()->rolenaam === 'Admin' ||
-                            Auth::user()->rolenaam === 'Magazijnmedewerker'
+                            Auth::user()->rolenaam === 'Magazijnmedewerker' ||
+                            Auth::user()->rolenaam === 'Manager'
                         )
                         <a href="{{ route('leveranciers.index') }}"
                             class="inline-block rounded-md bg-indigo-600 px-5 py-3 text-white hover:bg-indigo-700">

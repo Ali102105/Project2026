@@ -30,7 +30,7 @@ Route::get(
 Route::middleware([
     'auth',
     'verified',
-    'role:Admin,Magazijnmedewerker'
+    'role:Admin,Magazijnmedewerker,Manager'
 ])->group(function () {
 
     Route::get(
