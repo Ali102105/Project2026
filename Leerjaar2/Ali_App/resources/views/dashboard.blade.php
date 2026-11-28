@@ -29,6 +29,13 @@
                         </a>
                     @endif
 
+                    @if (Auth::user()->rolenaam === 'Manager')
+                        <a href="{{ route('leveranciers.wijzigen.overzicht') }}"
+                            class="inline-block rounded-md bg-indigo-600 px-5 py-3 text-white hover:bg-indigo-700">
+                            Wijzigen Leveranciers
+                        </a>
+                    @endif
+
                 </div>
             </div>
 
