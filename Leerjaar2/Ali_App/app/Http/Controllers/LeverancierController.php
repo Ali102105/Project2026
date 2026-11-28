@@ -6,6 +6,8 @@ use App\Models\LeverancierModel;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Pagination\LengthAwarePaginator;
+use PDOException;
 
 class LeverancierController extends Controller
 {
@@ -132,4 +134,94 @@ class LeverancierController extends Controller
                 'De nieuwe levering is opgeslagen en de voorraad is verhoogd.'
             );
     }
+
+    public function wijzigenOverzicht(Request $request): View
+    {
+        $pagina = max(1, (int) $request->query('page', 1));
+        $limit = 4;
+        $offset = ($pagina - 1) * $limit;
+
+        $resultaat = $this->leverancierModel
+            ->getLeveranciersPagination($limit, $offset);
+
+        $totaal = $this->leverancierModel
+            ->getAantalLeveranciers();
+
+        $leveranciers = new LengthAwarePaginator(
+            $resultaat,
+            $totaal,
+            $limit,
+            $pagina,
+            ['path' => $request->url()]
+        );
+
+        return view('leveranciers.wijzigen-overzicht', [
+            'leveranciers' => $leveranciers
+        ]);
+    }
+
+    public function details(int $leverancierId): View
+    {
+        $leverancier = $this->leverancierModel
+            ->getLeverancierDetails($leverancierId);
+
+        abort_if($leverancier === null, 404);
+
+        return view('leveranciers.details', [
+            'leverancier' => $leverancier
+        ]);
+    }
+
+    public function wijzigen(int $leverancierId): View
+    {
+        $leverancier = $this->leverancierModel
+            ->getLeverancierDetails($leverancierId);
+
+        abort_if($leverancier === null, 404);
+
+        return view('leveranciers.wijzigen', [
+            'leverancier' => $leverancier
+        ]);
+    }
+
+    public function wijzigOpslaan(
+        Request $request,
+        int $leverancierId
+    ): View {
+        $gegevens = $request->validate([
+            'Naam' => 'required|string|max:50',
+            'ContactPersoon' => 'required|string|max:50',
+            'LeverancierNummer' => 'required|string|max:11',
+            'Mobiel' => 'required|string|max:11',
+            'Straat' => 'required|string|max:100',
+            'Huisnummer' => 'required|string|max:10',
+            'Postcode' => 'required|string|max:10',
+            'Stad' => 'required|string|max:100'
+        ]);
+
+        $leverancier = $this->leverancierModel
+            ->getLeverancierDetails($leverancierId);
+
+        abort_if($leverancier === null, 404);
+
+        try {
+            $this->leverancierModel
+                ->wijzigLeverancier($leverancierId, $gegevens);
+
+            $melding = 'De wijzigingen zijn doorgevoerd';
+            $succes = true;
+
+        } catch (PDOException $e) {
+
+            $melding = 'Door een technische storing is het niet mogelijk de wijziging door te voeren. Probeer het op een later moment nog eens';
+
+            $succes = false;
+        }
+
+        return view('leveranciers.melding', [
+            'leverancierId' => $leverancierId,
+            'melding' => $melding,
+            'succes' => $succes
+        ]);
+    }   
 }
