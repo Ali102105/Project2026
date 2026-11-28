@@ -64,6 +64,38 @@ Route::middleware([
         ->name('leveranciers.levering.opslaan');
 });
 
+// BE-opdracht 3: Wijzigen leveranciers
+Route::middleware([
+    'auth',
+    'verified',
+    'role:Manager'
+])->group(function () {
+
+    Route::get(
+        '/leveranciers/wijzigen',
+        [LeverancierController::class, 'wijzigenOverzicht']
+    )->name('leveranciers.wijzigen.overzicht');
+
+    Route::get(
+        '/leveranciers/{leverancierId}/details',
+        [LeverancierController::class, 'details']
+    )->whereNumber('leverancierId')
+        ->name('leveranciers.details');
+
+    Route::get(
+        '/leveranciers/{leverancierId}/wijzigen',
+        [LeverancierController::class, 'wijzigen']
+    )->whereNumber('leverancierId')
+        ->name('leveranciers.wijzigen');
+
+    Route::post(
+        '/leveranciers/{leverancierId}/wijzigen',
+        [LeverancierController::class, 'wijzigOpslaan']
+    )->whereNumber('leverancierId')
+        ->name('leveranciers.wijzigen.opslaan');
+
+}); 
+
 // Dashboard
 Route::get('/dashboard', function () {
     return view('dashboard');
