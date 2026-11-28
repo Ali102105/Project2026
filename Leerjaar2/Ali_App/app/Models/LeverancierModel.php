@@ -172,5 +172,10 @@ class LeverancierModel extends Model
                 $gegevens['Stad']
             ]
         );
-    }   
+    }
+
+    public function isMobielGeldig(string $mobiel): bool
+    {
+        return preg_match('/^06-[0-9]{8}$/', $mobiel) === 1;
+    }
 }

@@ -192,7 +192,16 @@ class LeverancierController extends Controller
             'Naam' => 'required|string|max:50',
             'ContactPersoon' => 'required|string|max:50',
             'LeverancierNummer' => 'required|string|max:11',
-            'Mobiel' => 'required|string|max:11',
+            'Mobiel' => [
+                'required',
+                'string',
+                'max:11',
+                function ($attribute, $value, $fail) {
+                    if (!$this->leverancierModel->isMobielGeldig($value)) {
+                        $fail('Het mobiele nummer is ongeldig.');
+                    }
+                }
+            ],
             'Straat' => 'required|string|max:100',
             'Huisnummer' => 'required|string|max:10',
             'Postcode' => 'required|string|max:10',
@@ -223,5 +232,5 @@ class LeverancierController extends Controller
             'melding' => $melding,
             'succes' => $succes
         ]);
-    }   
+    }
 }
