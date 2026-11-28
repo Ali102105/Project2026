@@ -40,3 +40,21 @@ ALTER TABLE Leverancier
 ADD CONSTRAINT FK_Leverancier_Contact
 FOREIGN KEY (ContactId)
 REFERENCES Contact(Id);
+
+ALTER TABLE Product
+MODIFY Opmerking VARCHAR(250) NULL;
+
+ALTER TABLE Magazijn
+MODIFY Opmerking VARCHAR(250) NULL;
+
+ALTER TABLE Allergeen
+MODIFY Opmerking VARCHAR(250) NULL;
+
+ALTER TABLE ProductPerAllergeen
+MODIFY Opmerking VARCHAR(250) NULL;
+
+ALTER TABLE ProductPerLeverancier
+MODIFY Opmerking VARCHAR(250) NULL;
+
+ALTER TABLE Leverancier
+MODIFY Opmerking VARCHAR(250) NULL;
