@@ -25,3 +25,18 @@ VALUES
     (4, 'Bertrand Russellhof', '21', '2034AP', 'Den Haag'),
     (5, 'Leon van Bonstraat', '213', '145XC', 'Lunteren'),
     (6, 'Bea van Lingenlaan', '234', '2197FG', 'Sint Pancras');
+
+ALTER TABLE Leverancier
+ADD COLUMN ContactId INT NULL;
+
+UPDATE Leverancier
+SET ContactId = Id
+WHERE Id BETWEEN 1 AND 6;
+
+ALTER TABLE Leverancier
+MODIFY ContactId INT NOT NULL;
+
+ALTER TABLE Leverancier
+ADD CONSTRAINT FK_Leverancier_Contact
+FOREIGN KEY (ContactId)
+REFERENCES Contact(Id);
